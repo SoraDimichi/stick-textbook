@@ -6,8 +6,6 @@ An agent skill that turns any topic, paper or codebase into a textbook that you 
 - **answer** a quiz that goes on until you pass,
 - **keep** an Obsidian note with the explanation and your own answers.
 
-![A chapter of the lesson page: a stick figure drops blocks on a balance, and a dial shows the result](assets/lesson-page.png)
-
 The textbook adapts to you. When you ask a question or give a wrong answer, the agent answers it, then adds the missing piece to the lesson page and to your note.
 
 ## How one chapter works
