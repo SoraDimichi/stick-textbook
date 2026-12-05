@@ -17,11 +17,11 @@ The textbook is a teacher that adapts: every confusion of the user makes the boo
 1. **Ask** for the topic and its source (a codebase, a paper, docs), the folder for the notes inside their Obsidian vault, and the programming language the user reads best.
 2. **Check the dependencies.** If a required skill is missing, give the user its install command and wait.
 
-   | Skill | Required | Source | Install |
-   |---|---|---|---|
-   | `stick-scene` | yes: it makes and checks the scenes | github.com/nilbuild/stick-scene | `npx skills add nilbuild/stick-scene` |
-   | `grilling` | yes: it runs the quiz rounds | github.com/mattpocock/skills | `npx skills add mattpocock/skills --skill grilling` |
-   | `obsidian-markdown` | yes: load it before every note write | github.com/kepano/obsidian-skills | `npx skills add kepano/obsidian-skills --skill obsidian-markdown` |
+   | Skill | Used for | Install |
+   |---|---|---|
+   | `stick-scene` | making and checking the scenes | `npx skills add nilbuild/stick-scene` |
+   | `grilling` | the quiz rounds | `npx skills add mattpocock/skills --skill grilling` |
+   | `obsidian-markdown` | every note write | `npx skills add kepano/obsidian-skills --skill obsidian-markdown` |
 
    The Claude Code plugin `stick-textbook@stick-textbook` installs all three as plugin dependencies. Then their names can carry a plugin prefix, such as `grilling:grilling` or `obsidian-markdown:obsidian-markdown`.
 
