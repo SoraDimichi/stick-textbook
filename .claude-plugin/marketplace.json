@@ -14,7 +14,7 @@
       "dependencies": [
         "stick-scene",
         "grilling",
-        "obsidian"
+        "obsidian-markdown"
       ]
     },
     {
@@ -35,13 +35,13 @@
       "description": "Grill the user with questions. By Matt Pocock."
     },
     {
-      "name": "obsidian",
+      "name": "obsidian-markdown",
       "source": {
         "source": "git-subdir",
         "url": "kepano/obsidian-skills",
-        "path": "plugins/obsidian"
+        "path": "plugins/obsidian/skills/obsidian-markdown"
       },
-      "description": "Obsidian Markdown, Bases, Canvas and CLI skills. By kepano."
+      "description": "Obsidian Flavored Markdown: wikilinks, embeds, callouts, properties. By kepano."
     }
   ]
 }

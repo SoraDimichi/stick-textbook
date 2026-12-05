@@ -23,7 +23,7 @@ The textbook is a teacher that adapts: every confusion of the user makes the boo
    | `grilling` | yes: it runs the quiz rounds | github.com/mattpocock/skills | `npx skills add mattpocock/skills --skill grilling` |
    | `obsidian-markdown` | yes: load it before every note write | github.com/kepano/obsidian-skills | `npx skills add kepano/obsidian-skills --skill obsidian-markdown` |
 
-   The Claude Code plugin `stick-textbook@stick-textbook` installs all three as plugin dependencies. Then their names can carry a plugin prefix, such as `grilling:grilling` or `obsidian:obsidian-markdown`.
+   The Claude Code plugin `stick-textbook@stick-textbook` installs all three as plugin dependencies. Then their names can carry a plugin prefix, such as `grilling:grilling` or `obsidian-markdown:obsidian-markdown`.
 
    An artifact publisher (`claude-artifacts` or `Artifact`) is optional. Without one, the lesson page stays a local file.
 3. **Read the source**, then propose the chapter list. Shape it **map first**:
