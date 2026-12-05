@@ -1,0 +1,47 @@
+{
+  "name": "stick-textbook",
+  "owner": {
+    "name": "SoraDimichi",
+    "url": "https://github.com/SoraDimichi"
+  },
+  "description": "Learn a topic, paper or codebase as a textbook of animated stick-figure lessons.",
+  "plugins": [
+    {
+      "name": "stick-textbook",
+      "source": "./",
+      "description": "Learn a topic, paper or codebase as a textbook of animated stick-figure lessons, with quizzes and Obsidian notes.",
+      "license": "MIT",
+      "dependencies": [
+        "stick-scene",
+        "grilling",
+        "obsidian"
+      ]
+    },
+    {
+      "name": "stick-scene",
+      "source": {
+        "source": "github",
+        "repo": "nilbuild/stick-scene"
+      },
+      "description": "Hand-drawn stick-figure scenes as <stick-scene> canvas widgets. By nilbuild."
+    },
+    {
+      "name": "grilling",
+      "source": {
+        "source": "git-subdir",
+        "url": "mattpocock/skills",
+        "path": "skills/productivity/grilling"
+      },
+      "description": "Grill the user with questions. By Matt Pocock."
+    },
+    {
+      "name": "obsidian",
+      "source": {
+        "source": "git-subdir",
+        "url": "kepano/obsidian-skills",
+        "path": "plugins/obsidian"
+      },
+      "description": "Obsidian Markdown, Bases, Canvas and CLI skills. By kepano."
+    }
+  ]
+}

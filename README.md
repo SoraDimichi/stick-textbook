@@ -35,19 +35,42 @@ The textbook adapts to you. When you ask a question or give a wrong answer, the 
 
 ## Install
 
-The skill needs three other skills. Install them first:
+The skill needs three other skills:
 
-| Skill | What it does here | Install |
-|---|---|---|
-| [stick-scene](https://github.com/nilbuild/stick-scene) | makes and checks the animated scenes | `npx skills add nilbuild/stick-scene` |
-| [grilling](https://github.com/mattpocock/skills) | runs the quiz rounds | `npx skills add mattpocock/skills --skill grilling` |
-| [obsidian-markdown](https://github.com/kepano/obsidian-skills) | writes the notes as Obsidian markdown | in Claude Code: `/plugin marketplace add kepano/obsidian-skills`, then `/plugin install obsidian@obsidian-skills` |
+| Skill | What it does here |
+|---|---|
+| [stick-scene](https://github.com/nilbuild/stick-scene) | makes and checks the animated scenes |
+| [grilling](https://github.com/mattpocock/skills) | runs the quiz rounds |
+| [obsidian-markdown](https://github.com/kepano/obsidian-skills) | writes the notes as Obsidian markdown |
 
-Then install this skill:
+### Without npm: Claude Code plugin
+
+One command installs the skill and its three dependencies. In Claude Code 2.1.275 or later:
+
+```
+/plugin install stick-textbook --marketplace SoraDimichi/stick-textbook
+```
+
+In earlier versions, add the marketplace first:
+
+```
+/plugin marketplace add SoraDimichi/stick-textbook
+/plugin install stick-textbook@stick-textbook
+```
+
+`.claude-plugin/marketplace.json` lists the dependencies. Each one comes from its own repository.
+
+### With npm: the skills CLI
+
+The [skills CLI](https://github.com/vercel-labs/skills) works with many agents, but it does not install dependencies. Install each skill yourself:
 
 ```sh
+npx skills add nilbuild/stick-scene
+npx skills add mattpocock/skills --skill grilling
 npx skills add SoraDimichi/stick-textbook
 ```
+
+The Obsidian skills come as a Claude Code plugin: `/plugin marketplace add kepano/obsidian-skills`, then `/plugin install obsidian@obsidian-skills`.
 
 Or copy this folder to `~/.claude/skills/stick-textbook/`.
 
@@ -82,6 +105,7 @@ At the start, the agent asks for the topic and its source, a folder in your Obsi
 - `reference/notes.md`: the format of the chapter note and the index.
 - `reference/lesson-page.md`: the lesson page and how to publish it.
 - `templates/lessons.html`: a starter lesson page with light and dark themes and the scene player.
+- `.claude-plugin/marketplace.json`: the Claude Code plugin and its dependencies.
 
 ## License
 
