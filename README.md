@@ -67,10 +67,9 @@ The [skills CLI](https://github.com/vercel-labs/skills) works with many agents, 
 ```sh
 npx skills add nilbuild/stick-scene
 npx skills add mattpocock/skills --skill grilling
+npx skills add kepano/obsidian-skills --skill obsidian-markdown
 npx skills add SoraDimichi/stick-textbook
 ```
-
-The Obsidian skills come as a Claude Code plugin: `/plugin marketplace add kepano/obsidian-skills`, then `/plugin install obsidian@obsidian-skills`.
 
 Or copy this folder to `~/.claude/skills/stick-textbook/`.
 

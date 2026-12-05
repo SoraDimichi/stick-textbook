@@ -21,9 +21,9 @@ The textbook is a teacher that adapts: every confusion of the user makes the boo
    |---|---|---|---|
    | `stick-scene` | yes: it makes and checks the scenes | github.com/nilbuild/stick-scene | `npx skills add nilbuild/stick-scene` |
    | `grilling` | yes: it runs the quiz rounds | github.com/mattpocock/skills | `npx skills add mattpocock/skills --skill grilling` |
-   | `obsidian:obsidian-markdown` | yes: load it before every note write | github.com/kepano/obsidian-skills | `/plugin marketplace add kepano/obsidian-skills`, then `/plugin install obsidian@obsidian-skills` |
+   | `obsidian-markdown` | yes: load it before every note write | github.com/kepano/obsidian-skills | `npx skills add kepano/obsidian-skills --skill obsidian-markdown` |
 
-   The Claude Code plugin `stick-textbook@stick-textbook` installs all three as plugin dependencies. Then their names can carry a plugin prefix, such as `grilling:grilling`.
+   The Claude Code plugin `stick-textbook@stick-textbook` installs all three as plugin dependencies. Then their names can carry a plugin prefix, such as `grilling:grilling` or `obsidian:obsidian-markdown`.
 
    An artifact publisher (`claude-artifacts` or `Artifact`) is optional. Without one, the lesson page stays a local file.
 3. **Read the source**, then propose the chapter list. Shape it **map first**:
@@ -101,5 +101,5 @@ When the user finds a real mistake in the book, say so plainly, fix it, and than
 - Each number on the page and in the quiz comes from a `tools/` script.
 - Each scene passed the contact sheet and the motion check.
 - The page change is in the local `lessons.html`, and the same link was republished.
-- You loaded `obsidian:obsidian-markdown` before each note write.
+- You loaded `obsidian-markdown` before each note write.
 - Each answer you gave in the chat is also in the book.

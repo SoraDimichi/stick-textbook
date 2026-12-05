@@ -1,6 +1,6 @@
 # Notes: the chapter note and the index
 
-Load the `obsidian:obsidian-markdown` skill before every write to a note: the index, a chapter note, and every later fix or back-fill. Write lean Obsidian markdown: properties, callouts, wikilinks, embeds. Write every note in technical Globish: short sentences, plain words, exact identifiers.
+Load the `obsidian-markdown` skill before every write to a note: the index, a chapter note, and every later fix or back-fill. Write lean Obsidian markdown: properties, callouts, wikilinks, embeds. Write every note in technical Globish: short sentences, plain words, exact identifiers.
 
 ## Chapter note
 
