@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEXTBOOK TITLE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Balsamiq+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+</head>
+<body>
+<style>
+  /* Layout: one reading column; each lesson is a scene card on paper, then a short text and the maths in colour-coded chips. */
+  :root {
+    --ground: #f1f2f4;
+    --surface: #ffffff;
+    --ink: #17181a;
+    --muted: #5d6168;
+    --line: #dcdfe3;
+    --data-bg: #ffffff;
+    --data-ink: #17181a;
+    --weight-bg: #ecdfc8;
+    --weight-ink: #78350f;
+    --result-bg: #fde68a;
+    --result-ink: #17181a;
+    --mark: #fde68a;
+    --v-ink: #7e22ce;
+    --q-ink: #1d4ed8;
+    --k-ink: #15803d;
+    --font-display: 'Balsamiq Sans', 'Comic Sans MS', system-ui, sans-serif;
+    --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-math: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #141518;
+      --surface: #1c1e22;
+      --ink: #ecebe7;
+      --muted: #a2a6ad;
+      --line: #2e3238;
+      --data-bg: #262a30;
+      --data-ink: #ecebe7;
+      --weight-bg: #4a3a24;
+      --weight-ink: #f3d9a8;
+      --result-bg: #fcd34d;
+      --result-ink: #17181a;
+      --mark: #6b5a1c;
+      --v-ink: #c4a5f5;
+      --q-ink: #93b4f5;
+      --k-ink: #7fd49b;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #141518;
+    --surface: #1c1e22;
+    --ink: #ecebe7;
+    --muted: #a2a6ad;
+    --line: #2e3238;
+    --data-bg: #262a30;
+    --data-ink: #ecebe7;
+    --weight-bg: #4a3a24;
+    --weight-ink: #f3d9a8;
+    --result-bg: #fcd34d;
+    --result-ink: #17181a;
+    --mark: #6b5a1c;
+    --v-ink: #c4a5f5;
+    --q-ink: #93b4f5;
+    --k-ink: #7fd49b;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 17px/1.6 var(--font-body);
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 760px; margin: 0 auto; display: grid; gap: 40px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0; max-width: 65ch; }
+  .lead { font-size: 1.12rem; color: var(--muted); }
+  header { display: grid; gap: 14px; }
+
+  .chapters { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: ch; }
+  .chapters li {
+    counter-increment: ch; font-size: 0.86rem; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--surface);
+  }
+  .chapters li::before { content: counter(ch) ". "; font-family: var(--font-math); font-size: 0.8rem; }
+  .chapters a { color: inherit; text-decoration: none; }
+  .chapters a:hover { text-decoration: underline; }
+  .chapters li.done { color: var(--ink); }
+  .chapters li.done::after { content: " ✓"; }
+  .chapters li[aria-current="step"] { border-color: var(--ink); color: var(--ink); font-weight: 700; background: var(--mark); }
+
+  .key { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 0.92rem; color: var(--muted); }
+  .key span { display: inline-flex; gap: 8px; align-items: center; }
+
+  .n {
+    display: inline-block; min-width: 1.9em; padding: 0 0.35em; text-align: center; border-radius: 5px;
+    border: 1.5px solid var(--ink); font: 600 0.92em/1.5 var(--font-math); font-variant-numeric: tabular-nums;
+    background: var(--data-bg); color: var(--data-ink);
+  }
+  .n.w { background: var(--weight-bg); color: var(--weight-ink); }
+  .n.r { background: var(--result-bg); color: var(--result-ink); }
+  .n.q { background: #dbeafe; color: #1d4ed8; }
+  .n.k { background: #dcfce7; color: #15803d; }
+  .n.v { background: #f3e8ff; color: #7e22ce; }
+
+  .chapter { display: grid; gap: 28px; }
+  .chapter > header { gap: 10px; }
+  .eyebrow { font: 600 0.8rem var(--font-math); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  figure { margin: 0; display: grid; gap: 14px; }
+  .stage {
+    background: #fff radial-gradient(#e6e6e6 1px, transparent 1.2px) 0 0 / 14px 14px;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  }
+  stick-scene { display: block; width: 100%; height: 300px; cursor: pointer; }
+  .player { display: flex; gap: 12px; align-items: center; margin-top: -4px; }
+  .player button {
+    font: 700 0.95rem var(--font-body); color: var(--ink); background: var(--surface); cursor: pointer;
+    border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 16px; min-width: 6.5em;
+  }
+  .player button[aria-pressed="true"] { background: var(--mark); }
+  .player button:focus-visible, .player input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .player input { flex: 1; min-width: 0; accent-color: var(--ink); }
+  figcaption { display: grid; gap: 10px; }
+  figcaption h3 { display: flex; gap: 10px; align-items: baseline; }
+  figcaption h3 small { font: 600 0.85rem var(--font-math); color: var(--muted); }
+
+  .math {
+    font: 0.98rem/2.1 var(--font-math); padding: 10px 14px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line); overflow-x: auto; white-space: nowrap;
+  }
+  .math .op { color: var(--muted); padding: 0 0.25em; }
+  .rows { display: grid; gap: 2px; }
+
+  .layer-map { border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; background: var(--surface); }
+  .layer-map .lm-title { font-family: var(--font-display); font-weight: 700; }
+  .layer-map .lm-part { border: 1px dashed var(--muted); border-radius: 8px; padding: 8px 10px; display: grid; gap: 6px; }
+  .layer-map .lm-part span { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); }
+  .layer-map .lm-foot { color: var(--muted); font-size: 0.92rem; }
+  .attn-map { margin: 0; max-width: 560px; }
+  .attn-map svg { display: block; width: 100%; height: auto; }
+  .attn-map rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+  .attn-map text { fill: var(--ink); font: 600 17px var(--font-body); text-anchor: middle; }
+  .attn-map text.small { font: 600 13px var(--font-math); fill: var(--muted); }
+  .attn-map text.flow-label { font: 600 13px var(--font-body); fill: var(--v-ink); }
+  .attn-map .look { fill: none; stroke: var(--ink); stroke-linecap: round; }
+  .attn-map .flow { fill: none; stroke: var(--v-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 65ch; }
+  .worked { display: grid; gap: 14px; }
+  .worked h4 { font-family: var(--font-display); font-size: 1.1rem; margin: 10px 0 0; }
+  .wx { white-space: normal; line-height: 1.7; font-size: 0.86rem; }
+  .wx > div { white-space: normal; }
+  .wx .p { white-space: nowrap; display: inline-block; margin-right: 1.1em; }
+  .wx .wx-head { font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; }
+  .tq { color: var(--q-ink); font-weight: 700; }
+  .tk { color: var(--k-ink); font-weight: 700; }
+  .tv { color: var(--v-ink); font-weight: 700; }
+  .saved { font: 700 0.72rem var(--font-body); color: var(--ink); background: var(--mark); border-radius: 4px; padding: 0 4px; }
+  .wx-tables { display: flex; flex-wrap: wrap; gap: 14px; }
+  .wx-t { border-collapse: collapse; font: 0.86rem var(--font-math); font-variant-numeric: tabular-nums; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .wx-t caption { text-align: left; font: 700 0.9rem var(--font-body); padding: 0 0 6px; }
+  .wx-t th, .wx-t td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  .wx-t th { font-family: var(--font-body); color: var(--muted); font-weight: 700; }
+  .wx-t tr.new td { background: var(--mark); }
+  .remember {
+    border-left: 4px solid var(--ink); background: var(--surface); padding: 14px 16px; border-radius: 0 10px 10px 0;
+    display: grid; gap: 6px;
+  }
+  .remember strong { font-family: var(--font-display); font-size: 1.05rem; }
+
+  .glossary { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+  .glossary dt { font-weight: 700; }
+  .glossary dd { margin: 0; color: var(--muted); }
+  @media (max-width: 520px) {
+    .glossary { grid-template-columns: 1fr; gap: 2px; }
+    .glossary dd { margin-bottom: 10px; }
+    stick-scene { height: 200px; }
+  }
+  footer { color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+<style>
+  /* Textbook-specific styles: add the colour key of this textbook here. */
+  .listing { font: 0.86rem/1.6 var(--font-math); padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); overflow-x: auto; margin: 0; }
+  .listing .c { color: var(--muted); }
+  table.t { border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: 0.95rem; }
+  table.t th, table.t td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.t th { color: var(--muted); font-weight: 700; }
+  .later { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  td.num { font: 0.9rem var(--font-math); font-variant-numeric: tabular-nums; text-align: right; }
+  figure.netpic { margin: 0; display: grid; gap: 10px; }
+  figure.netpic.small svg { max-width: 560px; }
+  figure.netpic svg { display: block; width: 100%; max-width: 860px; height: auto; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+</style>
+<main>
+  <header>
+    <h1>TEXTBOOK TITLE</h1>
+    <p class="lead">ONE PARAGRAPH: what this textbook teaches, and that chapter 1 is the map of the whole topic.</p>
+    <ol class="chapters" aria-label="Chapters">
+      <li aria-current="step"><a href="#ch1">CHAPTER 1 TITLE</a></li>
+      <li class="later">CHAPTER 2 TITLE</li>
+    </ol>
+  </header>
+
+  <section class="chapter" aria-labelledby="ch1">
+    <header>
+      <p class="eyebrow">Chapter 1</p>
+      <h2 id="ch1">CHAPTER 1 TITLE</h2>
+      <p><strong>On the map:</strong> WHERE THIS CHAPTER SITS IN THE WHOLE TOPIC.</p>
+    </header>
+
+    <figure>
+      <div class="stage"><stick-scene scene="ch01-NAME" play="idle" no-font></stick-scene></div>
+      <figcaption>
+        <h3><small>1.1</small> SECTION TITLE</h3>
+        <p><strong>What:</strong> … <strong>Why:</strong> …</p>
+      </figcaption>
+    </figure>
+
+    <section aria-labelledby="words1">
+      <h3 id="words1" style="margin-bottom: 14px">Words from chapter 1</h3>
+      <dl class="glossary">
+        <dt>WORD</dt><dd>MEANING</dd>
+      </dl>
+    </section>
+  </section>
+</main>
+
+<script src="scenes/stick.js" defer></script>
+<script src="scenes/PREFIX-kit.js" defer></script>
+<script src="scenes/ch01-NAME.js" defer></script>
+<script>
+  // Play button and time slider under every scene. They drive the scene with STICK.at, so they work
+  // even when the system asks for reduced motion (the runtime then never plays a scene by itself).
+  function addPlayer(el) {
+    const id = el.getAttribute('scene');
+    const bar = document.createElement('div');
+    bar.className = 'player';
+    bar.innerHTML = '<button type="button" id="play-' + id + '" aria-pressed="false">▶ Play</button>' +
+      '<input type="range" id="time-' + id + '" min="0" max="1000" value="0" aria-label="Scene time">';
+    el.closest('.stage').after(bar);
+    const button = bar.querySelector('button'), range = bar.querySelector('input');
+    let raf = 0, startedAt = 0, from = 0;
+    const duration = () => window.STICK.SCENES[id].dur;
+    function show(u) {
+      if (!el.v) return;
+      window.STICK.at(el, { u: Math.min(u, 0.9999), t: 3 + u * duration() });
+      range.value = String(Math.round(u * 1000));
+    }
+    function setPlaying(on) {
+      button.textContent = on ? '❚❚ Pause' : '▶ Play';
+      button.setAttribute('aria-pressed', String(on));
+    }
+    function stop() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      setPlaying(false);
+    }
+    function finish() {
+      stop();
+      range.value = '0';
+      if (!el.v) return;
+      Object.assign(el.v, { on: false, u: 0, paused: false, dirty: true, n: (el.v.n || 0) + 1 });
+      window.STICK.kick();
+    }
+    function frame(now) {
+      const u = from + (now - startedAt) / 1000 / duration();
+      if (u >= 1) return finish();
+      show(u);
+      raf = requestAnimationFrame(frame);
+    }
+    function toggle() {
+      if (raf) return stop();
+      from = Number(range.value) / 1000 >= 0.999 ? 0 : Number(range.value) / 1000;
+      startedAt = performance.now();
+      setPlaying(true);
+      raf = requestAnimationFrame(frame);
+    }
+    button.addEventListener('click', toggle);
+    el.addEventListener('click', toggle);
+    range.addEventListener('input', () => {
+      stop();
+      show(Number(range.value) / 1000);
+    });
+    return toggle;
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting || reduced) return;
+      seen.unobserve(entry.target);
+      setTimeout(entry.target.__play, 400);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('stick-scene').forEach((el) => {
+      el.__play = addPlayer(el);
+      seen.observe(el);
+    });
+  });
+</script>
+
+</body>
+</html>
