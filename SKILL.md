@@ -24,8 +24,6 @@ The textbook is a teacher that adapts: every confusion of the user makes the boo
    | `obsidian-markdown` | every note write | `npx skills add kepano/obsidian-skills --skill obsidian-markdown` |
 
    The Claude Code plugin `stick-textbook@stick-textbook` installs all three as plugin dependencies. Then their names can carry a plugin prefix, such as `grilling:grilling` or `obsidian-markdown:obsidian-markdown`.
-
-   An artifact publisher (`claude-artifacts` or `Artifact`) is optional. Without one, the lesson page stays a local file.
 3. **Read the source**, then propose the chapter list. Shape it **map first**:
    - chapter 1 is the whole system at a high level: every part, what it is for, how the parts connect. It ends in one map that names the chapter of each part.
    - every later chapter zooms into one part of that map
@@ -34,7 +32,7 @@ The textbook is a teacher that adapts: every confusion of the user makes the boo
 4. **Create** `<notes folder>/<textbook-slug>/` with the layout below. Pick a short `<prefix>` for picture names: Obsidian finds pictures by name in the whole vault, so the names must be unique. Write the index with every chapter `planned` (see `reference/notes.md`), and start the lesson page from `templates/lessons.html` (see `reference/lesson-page.md`).
 
 ```
-00 <Title>.md          the index           lessons.html            the lesson page source
+00 <Title>.md          the index           lessons.html            the lesson page
 NN <Chapter>.md        one note a chapter  scenes/stick.js         stick-scene runtime
 images/<prefix>-chNN-<name>.png            scenes/<prefix>-kit.js  shared props and colours
 tools/                 scripts that compute every number           scenes/chNN-<name>.js
@@ -48,8 +46,8 @@ tools/                 scripts that compute every number           scenes/chNN-<
 | 2 | **Plan** | One idea per section, at most one scene per idea. You have a list of what this chapter simplifies and what earlier simplification it corrects. |
 | 3 | **Numbers** | A script in `tools/` printed every number the chapter shows. |
 | 4 | **Scenes** | Every scene, made with the `stick-scene` skill, passed its contact sheet and its motion check. |
-| 5 | **Page** | The chapter is a section of the one lesson page, checked in light and dark mode, and republished to the same link (`reference/lesson-page.md`). |
-| 6 | **Watch** | You gave the user the link with `#chN`, and they came back. |
+| 5 | **Page** | The chapter is a section of the one lesson page, checked in light and dark mode (`reference/lesson-page.md`). |
+| 6 | **Watch** | You told the user to open `lessons.html` in the textbook folder at the section `#chN`, and they came back. |
 | 7 | **Grill** | With the `grilling` skill, a whole round ended ✅, retries included (see Grill). |
 | 8 | **Note** | The chapter note has every section of `reference/notes.md`, with the user's answers word for word. |
 | 9 | **Index** | Status, wikilink, chain of ideas, cheat sheet and simplifications are updated. |
@@ -89,7 +87,7 @@ Keep every question, the user's answer in their words, the verdict and the retri
 A question or a wrong answer shows a gap in the book. Fill the gap at once:
 
 1. **Answer** in the chat, short, with a small example.
-2. **Add** the missing piece as its own section in the chapter body on the page (republish). Add it to the note too, if the note exists.
+2. **Add** the missing piece as its own section in the chapter body on the page. Add it to the note too, if the note exists.
 3. **Back-fill** an earlier chapter when the gap comes from its simplification. Open this chapter with "What chapter N simplified".
 4. **Record** the question under "Questions I asked".
 5. **Tell** the user in one line what you added and where.
@@ -100,6 +98,6 @@ When the user finds a real mistake in the book, say so plainly, fix it, and than
 
 - Each number on the page and in the quiz comes from a `tools/` script.
 - Each scene passed the contact sheet and the motion check.
-- The page change is in the local `lessons.html`, and the same link was republished.
+- The page change is in `lessons.html` in the textbook folder.
 - You loaded `obsidian-markdown` before each note write.
 - Each answer you gave in the chat is also in the book.

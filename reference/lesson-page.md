@@ -1,6 +1,6 @@
 # The lesson page
 
-One HTML page per textbook. Each chapter is a section of it with the anchor `#chN`. The link stays the same for the whole book, and the index stores it in the property `lesson`.
+One HTML page per textbook: `lessons.html` in the textbook folder. Each chapter is a section of it with the anchor `#chN`. The page stays a local file. The notes link to it with `[[lessons.html]]`, and Obsidian opens it in the browser.
 
 ## Start it
 
@@ -26,19 +26,13 @@ Replace the `UPPER CASE` placeholders. Copy the runtime of the `stick-scene` ski
 - Load the scripts at the end of the page, in this order: `scenes/stick.js`, then `scenes/<prefix>-kit.js`, then the scene files, then the player.
 - In the header list, mark the current chapter `aria-current="step"`, finished chapters `class="done"`, and future chapters `class="later"` with no link.
 
-## Check before you publish
+## Check the page
 
 Open the page in a headless browser and check three things:
 - there are no console errors
 - every `<stick-scene>` has its scene registered
 - each new figure looks right in light and in dark mode (`colorScheme`)
 
-## Publish
+## Open it
 
-1. Edit the local `lessons.html` first. It is the source, so the page and the vault copy stay the same file.
-2. Update the existing artifact, so that its link stays the same:
-   - **with `claude-artifacts`:** call `list_files` for the paths, then `publish_files` with the slug, `base_version` = the live version, and the changed files (`index.html` from `lessons.html`, plus any new `scenes/*.js`)
-   - **with the `Artifact` tool:** `file_path`, plus `url` to update
-3. If no publishing tool exists, give the user the local file path instead.
-
-Every change republishes: a new chapter, every "extend while you learn" addition, and every back-fill.
+Tell the user to open `lessons.html` from the index or the chapter note, then go to the section of the chapter. Every change goes into this one file: a new chapter, every "extend while you learn" addition, and every back-fill.

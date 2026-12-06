@@ -6,10 +6,10 @@ Load the `obsidian-markdown` skill before every write to a note: the index, a ch
 
 Path: `<textbook folder>/NN <Chapter title>.md`. Sections, in this order:
 
-1. **Properties:** `tags`, `aliases`, `chapter`, `status`, `lesson` (the page link with `#chN`), `created`. Status is `done` after the grill, `written, not quizzed` before it.
+1. **Properties:** `tags`, `aliases`, `chapter`, `status`, `lesson` (`"[[lessons.html]]"`), `created`. Status is `done` after the grill, `written, not quizzed` before it.
 2. `# Chapter N. Title`, then one line `Back: [[…]] · Up: [[00 …]] · Next: [[…]]`.
 3. `> [!abstract] In one minute`: 3 to 5 bullets. Mark the one key idea with `==highlight==`.
-4. `> [!tip] Watch the scenes first`: the lesson link.
+4. `> [!tip] Watch the scenes first`: `[[lessons.html|Open the lesson page]]`, then the section of chapter N.
 5. `> [!warning] What chapter N simplified`: only when this chapter corrects an earlier simplification.
 6. "On the map": one line that places the chapter on the map of chapter 1.
 7. The body: one `##` section per idea, each with its scene still (`![[<prefix>-chNN-name.png]]`), tables, code, and "Simplified on purpose" callouts where the simplification happens.
@@ -31,7 +31,7 @@ Pictures: export scene stills with the stick-scene `frames.mjs` (one frame, `--f
 
 Path: `<textbook folder>/00 <Textbook title>.md`. Sections:
 
-- **Properties:** `tags`, `aliases`, `lesson` (the page link), `code` or `source`, `created`.
+- **Properties:** `tags`, `aliases`, `lesson` (`"[[lessons.html]]"`), `code` or `source`, `created`.
 - One paragraph: what the book teaches. Chapter 1 is the map, and every later chapter zooms into one part.
 - `> [!info] How every chapter is made`: watch the scenes, answer the quiz, keep the note.
 - **Chapters:** a table with the columns #, Chapter (a wikilink once the note exists), Source, and Status (`done`, `written, not quizzed`, `planned`).

@@ -17,7 +17,7 @@ The textbook adapts to you. When you ask a question or give a wrong answer, the 
 | 3 | Numbers | A script in `tools/` computes every number. For a codebase, the script runs the real code. |
 | 4 | Scenes | Animated stick-figure scenes, checked frame by frame and for smooth motion. |
 | 5 | Page | The chapter becomes a section of one lesson page, with a Play button and a slider under each scene. |
-| 6 | Watch | You get the link and watch. |
+| 6 | Watch | You open `lessons.html` from the note and watch. |
 | 7 | Grill | Rounds of questions. Each answer gets a verdict: ✅, ½ or ❌. A wrong answer gets an explanation, then a retry. |
 | 8 | Note | An Obsidian note keeps the explanation, the pictures, and your answers word for word. |
 | 9 | Index | The book's index gets the status, the chain of ideas and a cheat sheet. |
@@ -73,8 +73,6 @@ npx skills add SoraDimichi/stick-textbook
 
 Or copy this folder to `~/.claude/skills/stick-textbook/`.
 
-An artifact publisher (for example a `claude-artifacts` server) is optional. With one, the lesson page gets a link that stays the same for the whole book. Without one, the page is a local HTML file.
-
 ## Use
 
 Ask your agent, for example:
@@ -102,7 +100,7 @@ At the start, the agent asks for the topic and its source, a folder in your Obsi
 
 - `SKILL.md`: the steps of the loop, the teaching rules, the grill.
 - `reference/notes.md`: the format of the chapter note and the index.
-- `reference/lesson-page.md`: the lesson page and how to publish it.
+- `reference/lesson-page.md`: the lesson page and how to check it.
 - `templates/lessons.html`: a starter lesson page with light and dark themes and the scene player.
 - `.claude-plugin/marketplace.json`: the Claude Code plugin and its dependencies.
 
